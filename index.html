@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nora</title>
+<meta name="description" content="Nora ist eine KI zum Chatten, Programmieren und Sprechen. Sie erstellt auch Bilder und Videos.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="side" aria-label="Gespräche">
+  <div class="brand"><span class="mark" id="brandMark"></span><b>Nora</b>
+    <button class="ic" id="sideClose" aria-label="Seitenleiste schließen"></button></div>
+  <button id="newChat" class="row strong"></button>
+  <label class="search"><span class="sr">Gespräche durchsuchen</span><input id="q" type="search" placeholder="Gespräche suchen" autocomplete="off"></label>
+  <nav id="list"></nav>
+  <div id="account"></div>
+</aside>
+<div id="shade"></div>
+
+<main id="main" class="home">
+  <header>
+    <button class="ic" id="sideOpen" aria-label="Seitenleiste öffnen"></button>
+    <div class="seg" role="group" aria-label="Modus">
+      <button id="mChat" aria-pressed="true">Chat</button><button id="mWork" aria-pressed="false">Arbeiten</button>
+    </div>
+    <span class="gap"></span>
+  </header>
+
+  <section id="scroll">
+    <div id="hello"><span class="mark big" id="bigMark"></span><h1 id="greet">Was beschäftigt dich heute?</h1></div>
+    <div id="thread" aria-live="polite"></div>
+  </section>
+
+  <div id="dock">
+    <form id="form">
+      <div id="files"></div>
+      <textarea id="box" rows="1" placeholder="Nora fragen" aria-label="Nachricht an Nora"></textarea>
+      <div class="bar">
+        <button type="button" class="ic" id="plus" aria-label="Mehr Funktionen" aria-haspopup="menu"></button>
+        <button type="button" class="chip" id="tool" hidden></button>
+        <span class="gap"></span>
+        <button type="button" class="pick" id="model" aria-haspopup="menu"></button>
+        <button type="button" class="ic" id="mic" aria-label="Diktieren"></button>
+        <button type="submit" class="go" id="go" aria-label="Sprechen"></button>
+      </div>
+      <input type="file" id="file" multiple hidden accept="image/*,.txt,.md,.csv,.json,.js,.ts,.py,.lua,.html,.css,.java,.c,.cpp,.cs,.xml,.log">
+    </form>
+    <div id="ideas"></div>
+    <p id="foot">Nora kann Fehler machen. Prüfe wichtige Angaben nach.</p>
+  </div>
+</main>
+
+<div id="menu" role="menu" hidden></div>
+
+<div id="login" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="loginT">
+  <div class="card"><span class="mark" id="loginMark"></span>
+    <h2 id="loginT">Melde dich an</h2>
+    <p>Mit deinem Konto merkt sich Nora deine Gespräche. Nur du kannst sie in der App sehen.</p>
+    <p>Die Anmeldung läuft über den Dienst Puter. Dort kannst du auch dein Google-Konto nehmen. Jeden Monat gibt es ein kostenloses Guthaben für Antworten, Bilder und Videos.</p>
+    <button class="main" id="loginGo">Anmelden</button><button class="quiet" id="loginNo">Später</button>
+    <p class="err" id="loginErr"></p></div>
+</div>
+
+<div id="voice" class="modal" hidden role="dialog" aria-modal="true" aria-label="Mit Nora sprechen">
+  <div class="talk">
+    <button class="ic" id="vClose" aria-label="Gespräch beenden"></button>
+    <button id="orb" aria-label="Sprechen oder unterbrechen"><span class="mark" id="orbMark"></span></button>
+    <p id="vState">Tippe auf den Funken und sprich.</p>
+    <p id="vText"></p>
+    <div class="voices" id="vPick" role="group" aria-label="Stimme"></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://js.puter.com/v2/" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
